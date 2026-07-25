@@ -4,7 +4,7 @@ Welcome to the **Gridline Utilities** Invoice Automation repository. We provide 
 Energy and oil utilities process thousands of complex, highly variable invoices daily. Manual processing creates massive operational bottlenecks, high overhead costs, and compliance risks. **Gridline Utilities** automates this workflow using a specialized 4-Agent architecture designed to parse, validate, route, and resolve complex utility bills autonomously.
 ##  Benchmark Test Case (bill_test)
 To understand how our 4-agent ecosystem handles real-world complexity, consider the following representative utility bill payload passing through our ingestion pipeline:
-```python
+
 bill_test = {
     "account_id": "G-9021",
     "consumption_kwh": 4200,
@@ -16,7 +16,6 @@ bill_test = {
     "notes": "Client requested emergency meter bypass for maintenance"
 }
 
-```
 ##  The 4-Agent Architecture in Action
 Here is how each agent processes the specific components of bill_test:
 ### 1. Rule-Based Agent
