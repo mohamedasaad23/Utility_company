@@ -18,7 +18,7 @@ MAX_ITERATIONS = 3
 def process_bill_constrained(bill):
     iterations = 0
     
-    while iterations <= MAX_ITERATIONS:
+    while iterations < MAX_ITERATIONS:
         print(f"\n[Iteration {iterations + 1}]")
         prompt = f"Analyze this bill: {bill}. Current iteration: {iterations + 1}. What is your next logical step?"
         
@@ -39,7 +39,7 @@ def process_bill_constrained(bill):
             
             if step['is_completed'] or step['action'] in ["escalate", "approve"]:
                 return "Workflow successfully terminated by agent."
-                
+
         except Exception as e:
             return f"System Escalation: Invalid model response. Error: {str(e)}"
             
@@ -49,7 +49,12 @@ def process_bill_constrained(bill):
 
 test_bill = {
     "account_id": "G-9021",
+    "consumption_kwh": 4200,
     "total_amount": 1450,
+    "line_items": [
+        {"item": "Standard Energy Use", "cost": 800},
+        {"item": "Retroactive Surcharge Adjustment", "cost": 650}
+    ],
     "notes": "Client requested emergency meter bypass for maintenance"
 }
 

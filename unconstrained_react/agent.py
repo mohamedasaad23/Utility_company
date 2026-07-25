@@ -1,4 +1,3 @@
-import os
 from dotenv import load_dotenv
 from google import genai
 
@@ -14,18 +13,24 @@ def analyze_bill_unconstrained(bill):
         Bill: {bill}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=prompt
-    )
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash",
+            contents=prompt
+        )
+
+    except Exception as e:
+        return f"System Escalation: Invalid model response. Error: {str(e)}"
+
     return response.text
 
 test_bill = {
     "account_id": "G-9021",
+    "consumption_kwh": 4200,
     "total_amount": 1450,
     "line_items": [
-        {"item": "Standard Energy", "cost": 800},
-        {"item": "Surcharge", "cost": 650}
+        {"item": "Standard Energy Use", "cost": 800},
+        {"item": "Retroactive Surcharge Adjustment", "cost": 650}
     ],
     "notes": "Client requested emergency meter bypass for maintenance"
 }

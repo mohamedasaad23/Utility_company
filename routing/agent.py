@@ -9,15 +9,19 @@ client = genai.Client()
 def classify_bill(bill_data):
     prompt = f"Classify this utility bill into EXACTLY ONE category: STANDARD, ADJUSTED, or EMERGENCY.\nBill: {json.dumps(bill_data)}"
     
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            temperature=0,
-            response_mime_type="application/json",
-            response_schema={"type": "OBJECT", "properties": {"category": {"type": "STRING"}}}
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=0,
+                response_mime_type="application/json",
+                response_schema={"type": "OBJECT", "properties": {"category": {"type": "STRING"}}}
+            )
         )
-    )
+
+    except Exception as e:
+        return f"System Escalation: Invalid model response. Error: {str(e)}"
 
     return json.loads(response.text).get("category", "STANDARD")
 
